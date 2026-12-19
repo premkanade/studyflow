@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Student Study Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudyFlow home">
+        <span class="brand-mark">S</span>
+        <span>Study<span class="brand-light">Flow</span></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">☑</span> My Tasks</a>
+      </nav>
+
+      <div class="sidebar-tip">
+        <div class="tip-icon">✦</div>
+        <h3>Small steps add up.</h3>
+        <p>Stay consistent, focus on one task at a time, and celebrate your progress.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="avatar">S</span>
+        <div><strong>Student</strong><small>My workspace</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="workspace-label" id="todayLabel">YOUR PERSONAL WORKSPACE</p>
+          <h1>Study planner</h1>
+          <p class="subtitle">Plan your day. Make progress. Reach your goals.</p>
+        </div>
+        <button class="primary-button top-add" id="openAddButton" type="button">＋ Add new task</button>
+      </header>
+
+      <section class="welcome-card">
+        <div>
+          <span class="welcome-tag">YOUR DAILY FOCUS</span>
+          <h2>A little progress<br>every day matters.</h2>
+          <p>Keep your study goals organised and make today productive.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle"></div>
+          <div class="art-book">▤</div>
+          <div class="art-star">✦</div>
+          <div class="art-check">✓</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total tasks</span><span class="stat-icon blue">▤</span></div>
+          <strong id="totalCount">0</strong>
+          <small>All your planned tasks</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div>
+          <strong id="completedCount">0</strong>
+          <small>Tasks finished</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div>
+          <strong id="pendingCount">0</strong>
+          <small>Tasks to work on</small>
+        </article>
+        <article class="stat-card progress-stat">
+          <div class="stat-top"><span>Overall progress</span><span class="stat-icon purple">↗</span></div>
+          <strong id="progressPercent">0%</strong>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <small>Keep moving forward</small>
+        </article>
+      </section>
+
+      <section class="task-section" id="tasks">
+        <div class="section-heading">
+          <div>
+            <p class="workspace-label">STAY ON TRACK</p>
+            <h2>My tasks</h2>
+          </div>
+          <button class="secondary-button" id="sectionAddButton" type="button">＋ Add task</button>
+        </div>
+
+        <div class="task-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button class="filter-button active" data-filter="all" type="button">All tasks</button>
+            <button class="filter-button" data-filter="pending" type="button">Pending</button>
+            <button class="filter-button" data-filter="completed" type="button">Completed</button>
+          </div>
+          <span class="task-count" id="visibleCount">0 tasks</span>
+        </div>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+
+      <footer class="page-footer">Made for focused learning <span>✦</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+    <form class="task-modal" id="taskForm">
+      <div class="modal-heading">
+        <div><p class="workspace-label">BUILD YOUR ROUTINE</p><h2 id="modalTitle">Add a new task</h2></div>
+        <button class="close-button" id="closeModalButton" type="button" aria-label="Close">×</button>
+      </div>
+
+      <label for="taskTitle">Task name</label>
+      <input id="taskTitle" name="title" type="text" placeholder="e.g. Revise JavaScript functions" maxlength="80" required>
+
+      <div class="form-row">
+        <div>
+          <label for="taskSubject">Subject</label>
+          <input id="taskSubject" name="subject" type="text" placeholder="e.g. Web Development" maxlength="35" required>
+        </div>
+        <div>
+          <label for="taskDate">Due date</label>
+          <input id="taskDate" name="date" type="date" required>
+        </div>
+      </div>
+
+      <label for="taskPriority">Priority</label>
+      <select id="taskPriority" name="priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <div class="modal-actions">
+        <button class="secondary-button" id="cancelButton" type="button">Cancel</button>
+        <button class="primary-button" id="saveTaskButton" type="submit">Save task</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
